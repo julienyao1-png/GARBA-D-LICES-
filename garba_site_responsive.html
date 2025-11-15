@@ -1,0 +1,393 @@
+<!-- Frontend + Backend example for RESTAURANT GARBA DELICES CHEZ ZAMBA -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RESTAURANT GARBA DELICES CHEZ ZAMBA — Commandez & Payez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent:#ffb300; 
+      --accent-2:#ff7a00;
+      --muted:#6b7280;
+      --bg:#f5f7fb;
+      --card:#ffffff;
+    }
+    *{box-sizing:border-box}
+    body{font-family:'Poppins',sans-serif;margin:0;background:var(--bg);color:#111}
+
+    /* Header fixed with gradient */
+    header{position:fixed;top:0;left:0;right:0;height:74px;display:flex;align-items:center;gap:16px;padding:12px 20px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;z-index:40;box-shadow:0 6px 18px rgba(15,23,42,0.12)}
+    header img.logo{width:52px;height:52px;border-radius:10px;object-fit:cover}
+    main{padding-top:92px}
+
+    /* Hero */
+    .hero{max-width:1100px;margin:24px auto;padding:28px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,0.6),rgba(255,255,255,0.9));display:flex;gap:24px;align-items:center;box-shadow:0 8px 30px rgba(2,6,23,0.06)}
+    .hero-left{flex:1}
+    .hero-right{width:420px}
+    .hero img{width:100%;border-radius:14px;display:block;transform:translateY(0);transition:transform .6s ease}
+    .hero img:hover{transform:translateY(-6px)}
+    h1{font-size:28px;margin:6px 0}
+    p.lead{color:var(--muted);margin:0 0 14px}
+
+    .cta-row{display:flex;gap:12px}
+    .btn{background:var(--accent);border:none;color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(255,179,0,0.18);transition:transform .15s ease}
+    .btn:active{transform:translateY(2px)}
+    .secondary{background:transparent;color:var(--accent);border:1px solid rgba(0,0,0,0.06)}
+
+    /* Grid */
+    .container{max-width:1100px;margin:20px auto;padding:0 20px}
+    .grid{display:grid;grid-template-columns:1fr 420px;gap:20px}
+
+    /* Menu cards */
+    .menu{background:transparent}
+    .menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.06);transition:transform .2s}
+    .card:hover{transform:translateY(-6px)}
+    .price{font-weight:800;color:var(--accent-2)}
+
+    /* Order form */
+    .order-card{position:sticky;top:96px;padding:18px;background:linear-gradient(180deg,#fff,#fff);border-radius:12px;box-shadow:0 8px 24px rgba(2,6,23,0.06)}
+    form{display:flex;flex-direction:column;gap:10px}
+    input,select,textarea{padding:12px;border-radius:8px;border:1px solid #e6e9ef;font-size:15px}
+    .pay-methods{display:flex;gap:8px;flex-wrap:wrap}
+    .pay-method{flex:1;padding:10px;border-radius:10px;border:1px dashed #e6e9ef;text-align:center;cursor:pointer}
+    .pay-method.selected{border-style:solid;background:linear-gradient(90deg,rgba(59,130,246,0.06),rgba(16,185,129,0.03))}
+
+    /* Recap modal (inline) */
+    #recap-container{display:none;margin-top:12px}
+
+    /* Admin link */
+    .admin-link{font-size:13px;color:#fff;opacity:.95;margin-left:auto}
+
+    footer{max-width:1100px;margin:36px auto;padding:20px;text-align:center;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:980px){.grid{grid-template-columns:1fr}.hero-right{width:260px}.hero{flex-direction:column}.hero img{max-height:260px;object-fit:cover}}
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://i.imgur.com/Y8Q7vHk.png" class="logo" alt="logo">
+    <div style="font-weight:800;font-size:18px">RESTAURANT GARBA DELICES CHEZ ZAMBA</div>
+    <a href="/admin.html" class="admin-link">Admin • Gérer commandes</a>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-left">
+        <h1>Le meilleur Garba en ville — Attiéké & Thon frais</h1>
+<h3 class="slogan" style="margin-top:10px; font-weight:400; color:#ffddaa; font-size:22px; text-shadow:0 1px 3px rgba(0,0,0,0.25);">Le vrai goût du garba, servi avec le cœur</h3>
+        <p class="lead">Servi chaud, épicé comme tu aimes. Commande en 2 minutes, paye par mobile money ou WhatsApp.</p>
+        <div class="cta-row">
+          <button class="btn" onclick="document.getElementById('commande').scrollIntoView({behavior:'smooth'})">Commander</button>
+          <button class="btn secondary" onclick="window.open('https://wa.me/2250707734266?text=Bonjour%20je%20veux%20commander','_blank')">WhatsApp</button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <img src="https://i.imgur.com/1lIuZQk.jpeg" alt="Garba">
+      </div>
+    </section>
+
+    <section class="container grid" aria-label="Menu et commande">
+      <div class="menu">
+        <h2 style="margin:6px 0 14px">Nos formules</h2>
+        <div class="menu-grid">
+          <div class="card">
+            <h3>Garba Classique</h3>
+            <p class="price">1 000&nbsp;CFA</p>
+            <p>Attiéké + Thon + Piment</p>
+            <button class="btn" onclick="selectFormule('Garba Classique - 1000')">Choisir</button>
+          </div>
+
+          <div class="card">
+            <h3>Garba Généreux</h3>
+            <p class="price">1 500&nbsp;CFA</p>
+            <p>Plus de thon, plus d'attiéké</p>
+            <button class="btn" onclick="selectFormule('Garba Généreux - 1500')">Choisir</button>
+          </div>
+
+          <div class="card">
+            <h3>Garba Royal</h3>
+            <p class="price">2 000&nbsp;CFA</p>
+            <p>Portion XXL + accompagnements</p>
+            <button class="btn" onclick="selectFormule('Garba Royal - 2000')">Choisir</button>
+          </div>
+        </div>
+
+        <!-- Historical orders / tracking quick view -->
+        <div style="margin-top:18px">
+          <h3>Suivi de vos commandes</h3>
+          <small class="lead">Entrez votre numéro pour retrouver le statut d'une commande.</small>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <input id="track-phone" placeholder="Ex: 0707734266">
+            <button class="btn secondary" onclick="trackOrder()">Rechercher</button>
+          </div>
+          <div id="track-result" style="margin-top:12px"></div>
+        </div>
+      </div>
+
+      <aside class="order-card" id="commande">
+        <h3>Passer commande</h3>
+        <form id="order-form" onsubmit="event.preventDefault(); showRecap();">
+          <input id="nom" placeholder="Votre nom" required>
+          <input id="telephone" placeholder="Votre numéro (ex: 07xxxx)" required>
+          <select id="formule">
+            <option>Garba Classique - 1000</option>
+            <option>Garba Généreux - 1500</option>
+            <option>Garba Royal - 2000</option>
+          </select>
+          <textarea id="note" placeholder="Note (optionnel)" rows="2"></textarea>
+
+          <div>
+            <div style="font-size:13px;margin-bottom:6px">Paiement (choisissez un mode)</div>
+            <div class="pay-methods">
+              <div class="pay-method" data-method="orange" onclick="pickMethod(this)">Orange Money<br><small>07 07 73 42 66</small></div>
+              <div class="pay-method" data-method="wave" onclick="pickMethod(this)">Wave<br><small>07 07 73 42 66</small></div>
+              <div class="pay-method" data-method="mtn" onclick="pickMethod(this)">MTN MoMo<br><small>05 05 07 35 36</small></div>
+              <div class="pay-method" data-method="cash" onclick="pickMethod(this)">Paiement à la livraison</div>
+            </div>
+          </div>
+
+          <button class="btn" type="submit">Voir récapitulatif</button>
+        </form>
+
+        <!-- Récapitulatif -->
+        <div id="recap-container">
+          <h4>Récapitulatif</h4>
+          <p><strong>Nom:</strong> <span id="recap-nom"></span></p>
+          <p><strong>Téléphone:</strong> <span id="recap-phone"></span></p>
+          <p><strong>Formule:</strong> <span id="recap-formule"></span></p>
+          <p><strong>Note:</strong> <span id="recap-note"></span></p>
+          <p><strong>Mode de paiement:</strong> <span id="recap-pay"></span></p>
+
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button class="btn" onclick="submitOrder()">Confirmer & Commander</button>
+            <button class="btn secondary" onclick="sendWhatsApp()">Envoyer sur WhatsApp</button>
+          </div>
+        </div>
+
+        <div id="order-message" style="margin-top:12px;color:var(--muted)"></div>
+      </aside>
+    </section>
+
+    <footer>© 2025 RESTAURANT GARBA DELICES CHEZ ZAMBA — Livraison disponible • Paiements sécurisés</footer>
+  </main>
+
+  <script>
+    // --- Simple UI helpers ---
+    let chosenMethod = 'cash';
+    function pickMethod(el){
+      document.querySelectorAll('.pay-method').forEach(n=>n.classList.remove('selected'));
+      el.classList.add('selected');
+      chosenMethod = el.dataset.method;
+    }
+
+    function selectFormule(txt){
+      document.getElementById('formule').value = txt;
+      document.getElementById('commande').scrollIntoView({behavior:'smooth'});
+      pickMethod(document.querySelector('.pay-method[data-method="cash"]'));
+    }
+
+    function showRecap(){
+      const nom=document.getElementById('nom').value.trim();
+      const tel=document.getElementById('telephone').value.trim();
+      const formule=document.getElementById('formule').value;
+      const note=document.getElementById('note').value.trim()||'Aucune';
+      document.getElementById('recap-nom').innerText=nom;
+      document.getElementById('recap-phone').innerText=tel;
+      document.getElementById('recap-formule').innerText=formule;
+      document.getElementById('recap-note').innerText=note;
+      document.getElementById('recap-pay').innerText=chosenMethod;
+      document.getElementById('recap-container').style.display='block';
+      window.scrollTo({top:document.getElementById('recap-container').offsetTop-60,behavior:'smooth'});
+    }
+
+    // --- Tracking orders (calls backend) ---
+    async function trackOrder(){
+      const phone=document.getElementById('track-phone').value.trim();
+      const el=document.getElementById('track-result');
+      el.innerHTML='Recherche...';
+      try{
+        const res=await fetch(`/api/orders?phone=${encodeURIComponent(phone)}`);
+        const data=await res.json();
+        if(data.length===0) el.innerHTML='<em>Aucune commande trouvée.</em>';
+        else{
+          el.innerHTML='';
+          data.forEach(o=>{
+            const d=document.createElement('div');
+            d.className='card';
+            d.style.marginTop='8px';
+            d.innerHTML=`<strong>Commande ${o.id}</strong><br>${o.formule} — ${o.status}`;
+            el.appendChild(d);
+          });
+        }
+      }catch(e){el.innerHTML='Erreur de recherche.'}
+    }
+
+    // --- Submit order to backend ---
+    async function submitOrder(){
+      const payload={
+        nom:document.getElementById('nom').value.trim(),
+        telephone:document.getElementById('telephone').value.trim(),
+        formule:document.getElementById('formule').value,
+        note:document.getElementById('note').value.trim(),
+        method:chosenMethod
+      };
+      document.getElementById('order-message').innerText='Envoi de la commande...';
+      try{
+        const res=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+        const json=await res.json();
+        if(res.ok){
+          document.getElementById('order-message').innerText=`Commande enregistrée (ID: ${json.id}). Statut: ${json.status}`;
+
+          // If user chose mobile money, redirect to payment initiation
+          if(chosenMethod==='wave' || chosenMethod==='orange' || chosenMethod==='mtn'){
+            // call backend to create payment session
+            const payRes = await fetch(`/api/pay/${chosenMethod}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({orderId:json.id,amount:estimateAmount(json.formule),telephone:json.telephone})});
+            const payJson = await payRes.json();
+            if(payRes.ok && payJson.checkout_url){
+              // redirect to provider or show modal
+              window.open(payJson.checkout_url,'_blank');
+            } else {
+              // show instructions (fallback)
+              alert('Veuillez effectuer le paiement vers le numéro indiqué puis envoyer la confirmation sur WhatsApp.');
+            }
+          }
+
+        }else{
+          document.getElementById('order-message').innerText='Erreur: '+(json.message||'');
+        }
+      }catch(e){document.getElementById('order-message').innerText='Erreur réseau.'}
+    }
+
+    function estimateAmount(formule){
+      if(formule.includes('1000')) return 1000;
+      if(formule.includes('1500')) return 1500;
+      if(formule.includes('2000')) return 2000;
+      return 1500;
+    }
+
+    function sendWhatsApp(){
+      const nom=document.getElementById('nom').value.trim();
+      const tel=document.getElementById('telephone').value.trim();
+      const formule=document.getElementById('formule').value;
+      const note=document.getElementById('note').value.trim()||'Aucune';
+      const message = `Nouvelle commande:%0A- Nom: ${nom}%0A- Tel: ${tel}%0A- Formule: ${encodeURIComponent(formule)}%0A- Note: ${encodeURIComponent(note)}`;
+      window.open(`https://wa.me/2250707734266?text=${message}`, '_blank');
+    }
+
+    // pick default
+    pickMethod(document.querySelector('.pay-method[data-method="cash"]'));
+  </script>
+
+  <!-- Admin page (simple static) -->
+  <!-- Save this as admin.html in same folder or route to /admin.html -->
+
+  <!-- ---------- Backend example (Node.js + Express) ---------- -->
+  <!-- Save this as server.js and follow README below -->
+
+  <!--
+  // server.js (Node.js) - minimal example
+  const express = require('express');
+  const fs = require('fs');
+  const path = require('path');
+  const bodyParser = require('body-parser');
+  const app = express();
+  const PORT = process.env.PORT || 3000;
+
+  app.use(bodyParser.json());
+  app.use(express.static(path.join(__dirname, 'public'))); // serve frontend
+
+  // simple JSON storage (for demo only). In production use a DB.
+  const DB_FILE = path.join(__dirname,'orders.json');
+  function readDB(){ try{ return JSON.parse(fs.readFileSync(DB_FILE)); }catch(e){ return []; } }
+  function saveDB(data){ fs.writeFileSync(DB_FILE, JSON.stringify(data,null,2)); }
+
+  // Create order
+  app.post('/api/orders',(req,res)=>{
+    const orders = readDB();
+    const id = 'OD'+Date.now();
+    const order = { id, status:'pending', createdAt: new Date().toISOString(), ...req.body };
+    orders.push(order); saveDB(orders);
+    res.json(order);
+  });
+
+  // Query orders by phone
+  app.get('/api/orders',(req,res)=>{
+    const phone = req.query.phone;
+    const orders = readDB();
+    const filtered = phone ? orders.filter(o=>o.telephone && o.telephone.includes(phone)) : orders;
+    res.json(filtered);
+  });
+
+  // Payment initiation endpoints (example wrapper)
+  app.post('/api/pay/:provider', async (req,res)=>{
+    const provider = req.params.provider; // wave | orange | mtn
+    const { orderId, amount, telephone } = req.body;
+    // In production you would call the provider's API using their credentials
+    // Example for Wave: call Wave Checkout or Payout API (see provider docs)
+    // We'll return a simulated checkout_url for demo purposes
+    return res.json({ success:true, checkout_url: 'https://example.com/pay/checkout?order='+orderId });
+  });
+
+  // Webhook receiver for payment providers
+  app.post('/api/webhook', (req,res)=>{
+    // Validate signature (provider-specific)
+    // Update order status accordingly in DB
+    console.log('webhook', req.body);
+    res.sendStatus(200);
+  });
+
+  app.listen(PORT, ()=>console.log('Server running on',PORT));
+  -->
+
+  <!-- README (instructions) -->
+  <!--
+  README — Déploiement & intégration
+
+  1) Structure :
+     /public (placez les fichiers frontend index.html, admin.html, images...)
+     server.js
+     package.json
+     orders.json (auto-créé)
+
+  2) Installer (Node.js >= 16)
+     npm init -y
+     npm i express body-parser
+
+  3) Variables d'environnement à configurer (dans .env):
+     WAVE_API_KEY, ORANGE_CLIENT_ID, ORANGE_CLIENT_SECRET, MTN_MOMO_API_KEY, WEBHOOK_SECRET, etc.
+
+  4) Intégration réelle Wave / Orange / MTN :
+     - Créez un compte professionnel chez chaque opérateur et demandez l'accès aux APIs (docs ci-dessous). Ils vous fourniront des clés, un Merchant ID, et vous indiqueront l'URL du webhook.
+     - Wave propose Checkout / Payout / Webhooks (docs: Wave Business APIs). citeturn0search3turn0search0
+     - Orange Money propose une solution Web Payment et APIs via Orange Developer / Orange CI. Vous devrez respecter conditions (IP fixe parfois). citeturn0search4turn0search7
+     - MTN MoMo propose des APIs pour collection et payouts; inscrivez-vous au portail développeur MoMo. citeturn0search5turn0search8
+
+  5) Exemple de flow pour paiement mobile (server-side):
+     - Client crée une commande (POST /api/orders)
+     - Server crée une session de paiement auprès du fournisseur (POST /api/pay/:provider) en appelant l'API du fournisseur avec vos clés
+     - Fournisseur retourne un checkout_url ou un paymentRequestId
+     - Le client redirige vers checkout_url ou le serveur envoie un Push/USSD/OTP request au téléphone du client
+     - Le fournisseur notifie votre webhook (/api/webhook) quand le paiement est confirmé; mettez à jour l'ordre en 'paid'
+
+  6) Sécurité & production:
+     - Utilisez HTTPS
+     - Stockez les clés en variables d'environnement
+     - Validez et vérifiez les signatures des webhooks
+     - Utilisez une vraie base (Postgres, MongoDB ou SQLite) au lieu d'un fichier JSON
+
+  7) Testing & SANDBOX
+     - MTN MoMo et Wave proposent environnements sandbox; utilisez-les pendant le dev. citeturn0search12turn0search8
+
+  Besoin que je :
+    • Génère les fichiers prêts à déployer (index.html, admin.html, server.js, package.json)
+    • Ajoute l'intégration Wave / MoMo pour un des opérateurs (je peux fournir l'exemple pour Wave ou MTN MoMo selon ton choix)
+    • Déploie sur Render/Heroku/Glitch (je peux te fournir les commandes)
+  -->
+</body>
+</html>
